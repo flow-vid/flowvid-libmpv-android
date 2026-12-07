@@ -15,11 +15,14 @@ fi
 
 unset CC CXX # meson wants these unset
 
+# -Dlibcurl=disabled: mpv 0.42 can serve http(s) through libcurl instead of FFmpeg. We keep FFmpeg's
+# networking, so the player's stream-lavf-o reconnect settings keep applying (same choice on every platform).
 meson setup $build --cross-file "$prefix_dir"/crossfile.txt \
 	--default-library shared \
 	-Diconv=disabled -Dlua=enabled \
 	-Dlibmpv=true -Dcplayer=false \
 	-Dmanpage-build=disabled \
+	-Dlibcurl=disabled \
 	-Dgpl=false
 
 ninja -C $build -j$cores
