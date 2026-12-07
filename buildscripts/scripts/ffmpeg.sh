@@ -38,6 +38,10 @@ args=(
 	--disable-{encoders,devices}
 	# useful to taking screenshots
 	--enable-encoder=mjpeg,png
+	# Dolby Vision profile 7: without this filter mpv decodes the base layer only. With it, mpv 0.42 opens a
+	# second hardware decoder for the 1080p enhancement layer, which MediaTek TV decoders refuse ("Could not
+	# open codec"), and the enhancement layer cannot be shown through MediaCodec surface output anyway.
+	--disable-bsf=dovi_split
 )
 ../configure "${args[@]}"
 
