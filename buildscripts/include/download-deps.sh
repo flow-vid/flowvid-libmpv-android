@@ -4,6 +4,8 @@
 
 [ -z "$IN_CI" ] && IN_CI=0
 [ -z "$WGET" ] && WGET=wget
+# A source server that is briefly unavailable (503) gets another try instead of failing the build.
+WGET="$WGET --tries=6 --waitretry=20 --retry-on-http-error=429,500,502,503,504"
 
 mkdir -p deps && cd deps
 
