@@ -2,7 +2,8 @@
 
 . ../../include/path.sh
 
-[ -f configure ] || ./autogen.sh --host=$ndk_triple --without-python
+# The release archive ships a configure script but no Makefile, and "make clean" below needs one.
+[ -f Makefile ] || ./autogen.sh --host=$ndk_triple --without-python
 
 if [ "$1" == "build" ]; then
 	true
