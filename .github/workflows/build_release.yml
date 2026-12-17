@@ -54,12 +54,14 @@ jobs:
       # succeeded, and the immutable release is published in the same run. A manual run without a
       # version is build-only, as before. A tag push behaves as it always has.
       - name: Resolve release tag
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
         run: |
           set -euo pipefail
           if [[ "${GITHUB_REF}" == refs/tags/* ]]; then
             tag="${GITHUB_REF_NAME}"; release=1
-          elif [[ -n "${{ inputs.version }}" ]]; then
-            tag="v${{ inputs.version }}"
+          elif [[ -n "${INPUT_VERSION}" ]]; then
+            tag="v${INPUT_VERSION}"
             [[ "${tag}" =~ ^v[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.-]+)?$ ]] || { echo "version must look like 0.1.12-lgpl-8"; exit 1; }
             release=1
           else

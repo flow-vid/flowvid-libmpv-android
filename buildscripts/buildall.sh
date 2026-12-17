@@ -53,7 +53,8 @@ loadarch () {
 		export CC=$cc_triple-gcc
 		export CXX=$cc_triple-g++
 	fi
-	export LDFLAGS="-Wl,-O1,--icf=safe -Wl,-z,max-page-size=16384"
+	# build-id: lets a native crash address be matched to the exact library build
+	export LDFLAGS="-Wl,-O1,--icf=safe -Wl,-z,max-page-size=16384 -Wl,--build-id=sha1"
 	export AR=llvm-ar
 	export RANLIB=llvm-ranlib
 }
