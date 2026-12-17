@@ -16,11 +16,11 @@ if [ ! -d mbedtls ]; then
 		tar -xj -C mbedtls --strip-components=1
 fi
 
-# libxml2
+# libxml2 (GNOME's download server: gitlab.gnome.org refuses archive downloads when busy)
 if [ ! -d libxml2 ]; then
 	mkdir libxml2
-	$WGET https://gitlab.gnome.org/GNOME/libxml2/-/archive/v$v_libxml2/libxml2-v$v_libxml2.tar.gz -O - | \
-		tar -xz -C libxml2 --strip-components=1
+	$WGET https://download.gnome.org/sources/libxml2/${v_libxml2%.*}/libxml2-$v_libxml2.tar.xz -O - | \
+		tar -xJ -C libxml2 --strip-components=1
 fi
 
 # dav1d
