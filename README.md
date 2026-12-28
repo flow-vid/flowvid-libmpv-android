@@ -10,9 +10,9 @@ components such as x264 and x265 are not included.
 This repository is derived from [`abdallahmehiz/mpv-android`](https://github.com/abdallahmehiz/mpv-android)
 and retains its Android bindings while adding FlowVid's pinned LGPL build and immutable release path.
 
-FlowVid Android and Android TV use immutable release [`v0.1.12-lgpl-11`](../../releases/tag/v0.1.12-lgpl-11)
-(mpv 0.42.0, FFmpeg n9.0.2). Its AAR has SHA-256
-`8fdabf88fca05c390d398dfa2225a8dfb02dba9e31e388d0bb7c1e9ff450305f`.
+FlowVid Android and Android TV use immutable release [`v0.1.12-lgpl-12`](../../releases/tag/v0.1.12-lgpl-12)
+(mpv 0.42.0, FFmpeg n9.0.3). Its AAR has SHA-256
+`588a05aa59149c892e262671728527f6ae2f6879633d87a0624e630c644f220a`.
 
 ## Capabilities
 
