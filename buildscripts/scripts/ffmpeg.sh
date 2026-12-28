@@ -16,6 +16,9 @@ cd _build$ndk_suffix
 
 cpu=armv7-a
 [[ "$ndk_triple" == "aarch64"* ]] && cpu=armv8-a
+# 32-bit ARM: FFmpeg's ARMv5TE filter for MLP and TrueHD crashes on a damaged unit (block size 0), the C one
+# does not. NEON stays on.
+[[ "$ndk_triple" == "arm-"* || "$ndk_triple" == "armv7a"* ]] && cpu="armv7-a --disable-armv5te"
 [[ "$ndk_triple" == "x86_64"* ]] && cpu=generic
 [[ "$ndk_triple" == "i686"* ]] && cpu="i686 --disable-asm"
 
